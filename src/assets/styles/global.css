@@ -1,0 +1,261 @@
+/* =====================================================
+   global.css — ESTILOS GLOBALES
+   =====================================================
+   CSS Variables centralizadas: cambiar un valor aquí
+   afecta toda la aplicación automáticamente.
+   Importado en main.js para que esté disponible en todos
+   los componentes.
+   ===================================================== */
+
+/* ------ VARIABLES ------ */
+:root {
+  --verde:       #00C896;
+  --verde-dark:  #009e78;
+  --azul:        #0A1628;
+  --azul-mid:    #122040;
+  --azul-light:  #1a2f5a;
+  --blanco:      #f8fffe;
+  --gris:        #8899aa;
+  --gris-claro:  #e8f0f5;
+  --acento:      #FFD166;
+  --rojo:        #ff4d6d;
+  --font-head:   'Syne', sans-serif;
+  --font-body:   'DM Sans', sans-serif;
+  --radio:       16px;
+  --sombra:      0 8px 32px rgba(0,200,150,0.12);
+}
+
+/* ------ RESET GLOBAL ------ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--azul);
+  color: var(--blanco);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ------ SCROLLBAR CUSTOM ------ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--azul); }
+::-webkit-scrollbar-thumb { background: var(--verde); border-radius: 3px; }
+
+/* ------ BOTONES REUTILIZABLES ------ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--verde);
+  color: var(--azul);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 16px 32px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: var(--verde-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,200,150,0.35);
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25D366;
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 16px 28px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s;
+  text-decoration: none;
+}
+.btn-whatsapp:hover {
+  background: #1eb858;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(37,211,102,0.35);
+}
+
+.btn-main {
+  width: 100%;
+  padding: 18px;
+  background: var(--verde);
+  color: var(--azul);
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.btn-main:hover {
+  background: var(--verde-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,200,150,0.35);
+}
+.btn-main:disabled {
+  background: var(--gris);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-back {
+  background: none;
+  border: 1.5px solid rgba(255,255,255,0.1);
+  color: var(--gris);
+  padding: 14px 20px;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-back:hover {
+  border-color: rgba(255,255,255,0.3);
+  color: var(--blanco);
+}
+
+.btn-whatsapp-main {
+  width: 100%;
+  padding: 18px;
+  background: #25D366;
+  color: #fff;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.05rem;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.btn-whatsapp-main:hover {
+  background: #1eb858;
+  transform: translateY(-2px);
+}
+
+/* ------ FORM ELEMENTOS REUTILIZABLES ------ */
+.form-card {
+  background: var(--azul-mid);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-label {
+  font-size: 0.8rem;
+  color: var(--gris);
+  margin-bottom: 6px;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--blanco);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-input:focus,
+.form-select:focus {
+  border-color: var(--verde);
+}
+.form-input::placeholder {
+  color: rgba(255,255,255,0.25);
+}
+.form-select option {
+  background: var(--azul);
+  color: var(--blanco);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* ------ STEP HEADER ------ */
+.step-header {
+  margin-bottom: 28px;
+}
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,200,150,0.12);
+  border: 1px solid rgba(0,200,150,0.3);
+  padding: 4px 14px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  color: var(--verde);
+  margin-bottom: 12px;
+}
+.step-title {
+  font-family: var(--font-head);
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+.step-sub {
+  font-size: 0.9rem;
+  color: var(--gris);
+  margin-top: 6px;
+}
+
+/* ------ ANIMACIONES ------ */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
